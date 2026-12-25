@@ -1,13 +1,12 @@
+
 {
   "name": "devops-automation",
   "version": "1.0.0",
-  "description": "",
+  "description": "DevOps Automation Project",
   "main": "index.js",
-  "directories": {
-    "test": "tests"
-  },
   "scripts": {
-    "test": "jest"
+    "test": "jest --testMatch=**/tests/test.js",
+    "test:e2e": "playwright test"
   },
   "keywords": [],
   "author": "",

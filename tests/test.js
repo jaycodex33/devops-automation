@@ -1,8 +1,16 @@
+const { test, expect } = require('@playwright/test');
 
-function add(a, b) {
-    return a + b;
-}
+test('Website button displays success message', async ({ page }) => {
 
-test("Add two numbers correctly", () => {
-    expect(add(10, 20)).toBe(30);
+    // Open website
+    await page.goto('/');
+
+    // Click the button
+    await page.locator('#clickBtn').click();
+
+    // Verify success message
+    await expect(page.locator('#message')).toHaveText(
+        'JavaScript is working successfully!'
+    );
+
 });
